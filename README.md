@@ -111,25 +111,29 @@ Presenter - презентер содержит основную логику п
 В данном приложении используется два вида сущностей, описывающие данные - товар и покупатель.
 Интерфейс товара: описывает структуру данных товара. 
 Содержит уникальный идентификатор, описание, изображение, название, категорию и цену товара, которая может отсутствовать.
+
 ```
-- interface IProduct {
--  id: string;
--  description: string;
--  image: string;
--  title: string;
--  category: string;
--  price: number | null;
-- }
+ interface IProduct {
+  id: string;
+  description: string;
+  image: string;
+  title: string;
+  category: string;
+  price: number | null;
+ }
 ```
+
 Интерфейс покупателя: описывает структуру данных покупателя. 
 Содержит способ оплаты, эмайл, номер телефона и адрес.
 
-- interface IBuyer {
--  payment: TPayment | "";
--  email: string;
--  phone: string;
--  address: string;
-- }
+```
+ interface IBuyer {
+  payment: TPayment | "";
+  email: string;
+  phone: string;
+  address: string;
+ }
+```
 
 ### Модели данных
 #### Класс Products

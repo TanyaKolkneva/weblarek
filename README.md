@@ -99,32 +99,37 @@ Presenter - презентер содержит основную логику п
 `trigger<T extends object>(event: string, context?: Partial<T>): (data: T) => void` - возвращает функцию, при вызове которой инициализируется требуемое в параметрах событие с передачей в него данных из второго параметра.
 
 ## Данные
-IProducts – Описание товара;
-IBuyer – данные покупателя;
-TPayment – типы оплаты («card» | “cash”);
-IProduct – ответ сервера;
-IOrder  - запрос заказа;
-IOrderResult – ответ заказа;
-IApi – интерфейс клиента API с методами get<T> и POST<T>.
+- IProducts – Описание товара;
+- IBuyer – данные покупателя;
+- TPayment – типы оплаты («card» | “cash”);
+- IProduct – ответ сервера;
+- IOrder  - запрос заказа;
+- IOrderResult – ответ заказа;
+- IApi – интерфейс клиента API с методами get<T> и POST<T>.
 
 ### Интерфейсы сущностей:
 В данном приложении используется два вида сущностей, описывающие данные - товар и покупатель.
-Интерфейс товара: описывает структуру данных товара. Содержит уникальный идентификатор, описание, изображение, название, категорию и цену товара, которая может отсутствовать.
-interface IProduct {
-  id: string;
-  description: string;
-  image: string;
-  title: string;
-  category: string;
-  price: number | null;
-}
-Интерфейс покупателя: описывает структуру данных покупателя. Содержит способ оплаты, эмайл, номер телефона и адрес.
-interface IBuyer {
-  payment: TPayment | "";
-  email: string;
-  phone: string;
-  address: string;
-}
+Интерфейс товара: описывает структуру данных товара. 
+Содержит уникальный идентификатор, описание, изображение, название, категорию и цену товара, которая может отсутствовать.
+
+- interface IProduct {
+-  id: string;
+-  description: string;
+-  image: string;
+-  title: string;
+-  category: string;
+-  price: number | null;
+- }
+- 
+Интерфейс покупателя: описывает структуру данных покупателя. 
+Содержит способ оплаты, эмайл, номер телефона и адрес.
+
+- interface IBuyer {
+-  payment: TPayment | "";
+-  email: string;
+-  phone: string;
+-  address: string;
+- }
 
 ### Модели данных
 #### Класс Products

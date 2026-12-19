@@ -99,13 +99,13 @@ Presenter - презентер содержит основную логику п
 `trigger<T extends object>(event: string, context?: Partial<T>): (data: T) => void` - возвращает функцию, при вызове которой инициализируется требуемое в параметрах событие с передачей в него данных из второго параметра.
 
 ## Данные
-- IProducts – Описание товара;
-- IBuyer – данные покупателя;
-- TPayment – типы оплаты («card» | “cash”);
-- IProduct – ответ сервера;
-- IOrder  - запрос заказа;
-- IOrderResult – ответ заказа;
-- IApi – интерфейс клиента API с методами get<T> и POST<T>.
+- `IProducts` – Описание товара;
+- `IBuyer` – данные покупателя;
+- `TPayment` – типы оплаты («card» | “cash”);
+- `IProduct` – ответ сервера;
+- `IOrder`  - запрос заказа;
+- `IOrderResult` – ответ заказа;
+- `IApi` – интерфейс клиента API с методами get<T> и POST<T>.
 
 ### Интерфейсы сущностей:
 В данном приложении используется два вида сущностей, описывающие данные - товар и покупатель.
@@ -139,14 +139,14 @@ Presenter - презентер содержит основную логику п
 #### Класс Products (Каталог товаров)
 Хранит полный список товаров, которые присутствуют в магазине и отображает детальную карточку товара.
 ##### Поля класса: 
-- private items: IProduct[] – хранит массив всех товаров;
-- private selectedItem: IProduct | undefined – хранит товар, который выбрали для просмотра (отображение карточки);
+- `private items: IProduct[]` – хранит массив всех товаров;
+- `private selectedItem: IProduct | undefined` – хранит товар, который выбрали для просмотра (отображение карточки);
 ##### Методы класса: 
-- setAllItems(items: IProduct[]): void – сохранение массива товаров. Принимает массив всех товаров, заменяет текущее содержимое поле items.
-- getAllItems(): IProduct[] – получаем список всех товаров;
-- getSelectedItem(): IProduct | undefined – получаем выбранную карточку товара;
-- getItemById(id: string): IProduct | undefined – находим продукт по его id;
-- setSelectedItem(item: IProduct | undefined): void – сохраняем выбранную карточку товара;
+- `setAllItems(items: IProduct[]): void` – сохранение массива товаров. Принимает массив всех товаров, заменяет текущее содержимое поле items.
+- `getAllItems(): IProduct[]` – получаем список всех товаров;
+- `getSelectedItem(): IProduct | undefined` – получаем выбранную карточку товара;
+- `getItemById(id: string): IProduct | undefined` – находим продукт по его id;
+- `setSelectedItem(item: IProduct | undefined): void` – сохраняем выбранную карточку товара;
 
 
 #### Класс Cart (Корзина)
@@ -154,11 +154,25 @@ Presenter - презентер содержит основную логику п
 ##### Поля класса: 
 - `private items: IProduct[] = []` – хранит массив товаров, которые находятся в корзине.
 ##### Методы класса: 
-- addItem(item: IProduct): void – Добавление товара в массив корзины. Принимает в качестве параметра объект товара;
-- deleteItem(itemToDelete: IProduct): void – удаление товара из корзины. Принимает в качестве параметра строку с идентификатором товара;
-- deleteAllItems(): void – удаление всех товаров из корзины. 
-- countItems(): number - Рассчитываем сумму товаров, которые находятся в корзине;
-- getCartItems(): IProduct[] - Показываем список товаров в корзине.
-- getTotalCost(): number - getTotalCost(): number.
-- getAvailabilityItem(id: string): boolean - Узнаем есть ли в наличии товар по его id. Принимает в качестве параметра строку с идентификатором товара;
+- `addItem(item: IProduct): void` – Добавление товара в массив корзины. Принимает в качестве параметра объект товара;
+- `deleteItem(itemToDelete: IProduct): void` – удаление товара из корзины. Принимает в качестве параметра строку с идентификатором товара;
+- `deleteAllItems(): void` – удаление всех товаров из корзины. 
+- `countItems(): number` - Рассчитываем сумму товаров, которые находятся в корзине;
+- `getCartItems(): IProduct[]` - Показываем список товаров в корзине.
+- `getTotalCost(): number - getTotalCost():` number.
+- `getAvailabilityItem(id: string): boolean` - Узнаем есть ли в наличии товар по его id. Принимает в качестве параметра строку с идентификатором товара;
 
+#### Класс Buyer (Покупатель)
+Хранит данные о товаре, которые пользователь выбрал для покупки.
+##### Поля класса: 
+- `private payment: TPayment = "";`  - выбранный метод оплаты;
+-  `private address: string = "";` - адрес;
+-  `private email: string = "";` - эмайл;
+ - `private phone: string = "";` - номер телефона.
+##### Методы класса: 
+- `getBuyerData(): IBuyer` - получаем данные покупателя;
+- `checkBuyerData(): TBuyerErrors` - проверяем данные покупателя, все ли поля введены;
+- `setBuyerData(data: Partial<IBuyer>): void` - сохраняем данные покупателя.
+- `clearBuyerData(): void` - очищаем сохраненные данные покупателя.
+## Слой коммуникации
+### Класс ApiClient

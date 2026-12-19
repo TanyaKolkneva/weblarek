@@ -180,4 +180,4 @@ Presenter - презентер содержит основную логику п
 - `private api: IApi` - хранит объект типа IApi, через который выполняются все сетевые запросы. 
 ##### Методы класса: 
 - `async getProducts(): Promise<IProduct[]>` - выполняет GET-запрос на эндпоинт ` "/product/"` с помощью метода get переданного api. Возвращает массив товаров.
-- `async createOrder(orderData: IOrder): Promise<IOrderResult>` - выполняет POST-запрос на эндпоинт `"/order/" с помощью метода post переданного api. Возвращает массив товаров.
+- `async createOrder(orderData: IOrder): Promise<IOrderResult>` - выполняет POST-запрос на эндпоинт `"/order/"` с помощью метода post переданного api. Возвращает массив товаров.

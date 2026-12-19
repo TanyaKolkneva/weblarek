@@ -136,7 +136,15 @@ Presenter - презентер содержит основную логику п
 ```
 
 ### Модели данных
-#### Класс Products
+#### Класс Products (Каталог товаров)
 Хранит полный список товаров, которые присутствуют в магазине и отображает детальную карточку товара.
-
+##### Поля класса: 
+- private items: IProduct[] – хранит массив всех товаров;
+- private selectedItem: IProduct | undefined – хранит товар, который выбрали для просмотра (отображение карточки);
+##### Методы класса: 
+- setAllItems(items: IProduct[]): void – сохранение массива товаров. Принимает массив всех товаров, заменяет текущее содержимое поле items.
+- getAllItems(): IProduct[] – получаем список всех товаров;
+- getSelectedItem(): IProduct | undefined – получаем выбранную карточку товара;
+- getItemById(id: string): IProduct | undefined – находим продукт по его id;
+- setSelectedItem(item: IProduct | undefined): void – сохраняем выбранную карточку товара;
 

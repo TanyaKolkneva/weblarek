@@ -8,7 +8,6 @@ export class Buyer {
 
   constructor() {}
 
-  // Получить данные покупателя
   getBuyerData(): IBuyer {
     return {
       payment: this.payment,

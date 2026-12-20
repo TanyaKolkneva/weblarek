@@ -1,4 +1,4 @@
-import { IBuyer, TBuyerErrors, TPayment } from "../../types/index";
+import { IBuyer, TBuyerErrors, TPayment } from "../types";
 
 export class Buyer {
   private payment: TPayment = "";
@@ -21,19 +21,19 @@ export class Buyer {
   checkBuyerData(): TBuyerErrors {
     const errors: TBuyerErrors = {};
 
-    if (this.payment.trim().length == null) {
+    if (this.payment.trim().length == 0) {
       errors.payment = "Не выбран тип оплаты";
     }
 
-    if (this.address.trim().length == null) {
+    if (this.address.trim().length == 0) {
       errors.address = "Не указан адрес";
     }
 
-    if (this.email.trim().length == null) {
+    if (this.email.trim().length == 0) {
       errors.email = "Не указана электронная почта";
     }
 
-    if (this.phone.trim().length == null) {
+    if (this.phone.trim().length == 0) {
       errors.phone = "Не указан номер телефона";
     }
 

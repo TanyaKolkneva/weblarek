@@ -1,19 +1,19 @@
 import "./scss/styles.scss";
 
-import { Products } from "./components/base/Models/Products";
-import { Cart } from "./components/base/Models/Cart";
+import { Products } from "./models/Products";
+import { Cart } from "./models/Cart";
 import { API_URL } from "./utils/constants";
-import { ApiClient } from "./components/base/ApiClient";
-import { Api } from "./components/base/Api";
+import { ApiClient } from "./components/api/ApiClient";
+import { Api } from "./components/base/base/Api";
 import { apiProducts } from "./utils/data";
-import { Buyer } from "./components/base/Models/Buyer";
+import { Buyer } from "./models/Buyer";
 import { IBuyer } from "./types";
 
 const productsModel = new Products();
 const cartModel = new Cart();
 const buyerModel = new Buyer();
 
-productsModel.setAllItems(apiProducts.items);
+productsModel.setAllItems(apiProducts);
 console.log("Массив товаров из локальных данных:", productsModel.getAllItems());
 
 const pricedItem = productsModel

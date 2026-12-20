@@ -9,7 +9,7 @@ export interface IApi {
   ): Promise<T>;
 }
 
-export type TPayment = "card" | "cash";
+export type TPayment = "card" | "cash" | "";
 
 export interface TBuyerErrors extends Partial<Record<keyof IBuyer, string>> {}
 
@@ -29,8 +29,8 @@ export interface IBuyer {
   address: string;
 }
 
-export interface IProduct {
-  items: IProduct[];
+export interface IProductsResponse {
+  items: IProducts[];
   total: number;
 }
 

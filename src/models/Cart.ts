@@ -1,19 +1,19 @@
-import { IProduct } from "../..types/index";
+import { IProducts } from "../types";
 
 export class Cart {
-  private items: IProduct[] = [];
+  private items: IProducts[] = [];
 
   constructor() {}
 
   // Добавили товар в корзину
-  addItem(item: IProduct): void {
+  addItem(item: IProducts): void {
     if (item.price !== null) {
       this.items.push(item);
     }
   }
 
   // Удалили товар из корзины
-  deleteItem(itemToDelete: IProduct): void {
+  deleteItem(itemToDelete: IProducts): void {
     this.items = this.items.filter((product) => product.id !== itemToDelete.id);
   }
 
@@ -28,7 +28,7 @@ export class Cart {
   }
 
   // Показываем список товаров в корзине
-  getCartItems(): IProduct[] {
+  getCartItems(): IProducts[] {
     return this.items;
   }
 

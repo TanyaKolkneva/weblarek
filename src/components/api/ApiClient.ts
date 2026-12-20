@@ -1,4 +1,4 @@
-import { IApi, IProduct, IOrder, IOrderResult } from "../../types";
+import { IApi, IOrder, IOrderResult, IProductsResponse } from "../../types";
 
 export class ApiClient {
   private api: IApi;
@@ -7,11 +7,9 @@ export class ApiClient {
     this.api = api;
   }
 
-  async getProducts(): Promise<IProduct[]> {
-    const response = await this.api.get<{ total: number; items: IProduct[] }>(
-      "/product/",
-    );
-    return response.items;
+  async getProducts(): Promise<IProductsResponse> {
+    const response = await this.api.get<IProductsResponse>("/product/");
+    return response;
   }
 
   async createOrder(orderData: IOrder): Promise<IOrderResult> {
